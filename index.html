@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mock data generator</title>
+<meta name="claude:search" content="A developer tool that generates fake test data for prototypes and seed databases. Pick a generator such as random balances with comma formatting, bank transactions, P2P payments, social posts, profiles, usernames, passwords, PINs, tokens, random numbers and strings, lorem ipsum, dice, dates, colors, coordinates, internet data, placeholder images, avatars, gradients, palettes, UI text, notifications, chats, inboxes, products, orders and tasks, set its options and copy the results as text, CSV or JSON. Dark plum interface with a large results table, similar to Faker or Mockaroo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1a0f1f;--panel:#24162b;--line:#3a2742;--ink:#fff;--mute:#b9a9c6;--rose:#ff8fa3;--dusk:#8f7aa8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button,input,select{font:inherit;font-size:16px;color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:36px 0 20px}
+h1{font:300 clamp(34px,6vw,52px)/1.05 "Inter Tight",sans-serif;margin:0 0 8px}
+.sub{color:var(--mute);margin:0;max-width:62ch}
+nav{display:flex;gap:6px;overflow-x:auto;padding:14px 0;border-bottom:1px solid var(--line)}
+nav button{flex:none;background:none;border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer;color:var(--mute)}
+nav button[aria-pressed=true]{background:var(--rose);border-color:var(--rose);color:#1a0f1f;font-weight:600}
+</style>
+<header class="wrap">
+  <h1>Mock data generator</h1>
+  <p class="sub">Fake balances, payments, profiles, passwords, text, images and UI content for filling app prototypes and test databases. Every value is randomly made up.</p>
+</header>
+<div class="wrap"><nav id="cats"></nav></div>
+
+<style>
+main{display:grid;grid-template-columns:300px minmax(0,1fr);gap:24px;padding:24px 0 48px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}}
+aside{display:flex;flex-direction:column;gap:6px}
+aside button{text-align:start;background:none;border:0;border-radius:10px;padding:10px 12px;min-height:44px;cursor:pointer;color:var(--mute)}
+aside button[aria-pressed=true]{background:var(--panel);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+aside small{display:block;font-size:13px;color:var(--dusk)}
+.gen h2{font:500 30px/1.1 "Inter Tight",sans-serif;margin:0 0 4px}
+.gen>p{color:var(--mute);margin:0 0 18px}
+.opts{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.opts label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}
+.opts input,.opts select{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px;width:140px}
+.opts .wide{flex:1 1 260px}.opts .wide input{width:100%}
+.sw{display:inline-block;width:14px;height:14px;border-radius:4px;margin-inline-end:8px;vertical-align:-2px;box-shadow:0 0 0 1px var(--line)}
+.opts input[type=checkbox]{width:22px;min-height:22px;accent-color:var(--rose)}
+.opts .chk{flex-direction:row;align-items:center;gap:8px;min-height:44px}
+.btn{background:var(--rose);color:#1a0f1f;border:0;border-radius:10px;padding:10px 18px;min-height:44px;font-weight:600;cursor:pointer}
+.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 10px}
+.bar span{margin-inline-start:auto;font-size:13px;color:var(--dusk)}
+.hero{font:300 clamp(40px,8vw,72px)/1.05 "Inter Tight",sans-serif;color:var(--rose);margin:18px 0 4px;overflow-wrap:anywhere;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:start;font-weight:500;color:var(--dusk);font-size:13px;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;max-width:440px;overflow-wrap:anywhere}
+td img{display:block;max-height:64px;max-width:160px;border-radius:6px}
+.gr{display:inline-block;width:72px;height:28px;border-radius:6px;vertical-align:middle;margin-inline-end:8px}
+td.n{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.neg{color:var(--rose)}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--panel)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:500;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:13px;max-height:420px;overflow:auto;white-space:pre}
+</style>
+<main class="wrap">
+  <aside id="list"></aside>
+  <section class="gen" id="gen" aria-live="polite"></section>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const R=Math.random,ri=(a,b)=>Math.floor(R()*(b-a+1))+a,pick=a=>a[Math.floor(R()*a.length)],digits=n=>Array.from({length:n},()=>ri(0,9)).join('');
+const money=(v,c='USD',d=2)=>new Intl.NumberFormat('en-US',{style:'currency',currency:c,minimumFractionDigits:d,maximumFractionDigits:d}).format(v);
+const commas=(v,d=2)=>v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const compact=v=>new Intl.NumberFormat('en-US',{notation:'compact',maximumFractionDigits:1}).format(v);
+const skew=(min,max,s)=>min+(max-min)*Math.pow(R(),s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const FN=['Ava','Liam','Maya','Noah','Zoe','Ethan','Priya','Mateo','Chloe','Jamal','Sofia','Kai','Nina','Omar','Leah','Diego','Hana','Owen','Aria','Luca','Ivy','Theo','Rosa','Malik','Elena','Ravi','June','Felix','Lena','Arjun'];
+const LN=['Carter','Nguyen','Patel','Rivera','Kim','Okafor','Silva','Brooks','Haddad','Larsen','Moreno','Chen','Fischer','Walsh','Tanaka','Mensah','Rossi','Novak','Ortiz','Bennett','Shah','Duarte','Abbott','Quinn'];
+const ST=['Maple','Cedar','Willow','Harbor','Elm','Juniper','Sycamore','Linden','Birch','Aspen','Orchard','Meadow'];
+const SFX=['St','Ave','Rd','Ln','Dr','Ct','Way','Blvd'];
+const CITY=[['Springfield','IL'],['Riverton','WY'],['Fairview','TN'],['Lakewood','CO'],['Georgetown','TX'],['Franklin','MA'],['Clayton','MO'],['Oakdale','CA'],['Ashland','OR'],['Milton','GA']];
+const MERCH={Groceries:['Fresh Basket Market','Green Valley Grocers','Corner Pantry'],Dining:['Blue Fern Café','Slice Theory Pizza','Noodle Lab','Morning Bun Bakery'],Transport:['Metro Transit','RideShare Trip','Fuel Stop #212','City Parking'],Shopping:['Northline Outfitters','Pixel Electronics','Home & Hearth'],Bills:['Brightwave Electric','Clearstream Water','Lumen Internet','Pocket Mobile'],Entertainment:['StreamBox Monthly','Cinema 9','Arcadia Games'],Health:['Wellway Pharmacy','Peak Fitness Club'],Travel:['SkyHop Airlines','Harborview Hotel']};
+const CATS=Object.keys(MERCH);
+const NOTES=['🍕 pizza night','rent','🎟️ concert tix','groceries','☕ coffee','utilities split','🎂 bday gift','gas money','dinner 🍜','uber home','🏖️ trip deposit','movie night 🍿','thanks!!','book club','🎮 game','lunch','paying you back','🌮 tacos','parking','dog walking 🐕'];
+const VERBS=['Just shipped','Can\'t believe','Weekend plans:','Hot take:','Finally tried','New personal best:','Throwback to','Morning view from','Working on','So grateful for'];
+const OBJ=['the new side project','that ramen spot downtown','a 10k run','the lake trail','my first sourdough','the team offsite','a rainy Sunday','this playlist','the farmers market','a tiny apartment garden'];
+const TAGS=['#weekend','#coding','#foodie','#travel','#fitness','#mondaymotivation','#photography','#coffee','#booklover','#design','#nature','#startup'];
+const BIO=['Coffee first. ☕','Building things on the internet.','Runner · reader · rookie chef','Dog parent 🐶 | Designer','Making playlists for every mood','Always planning the next trip ✈️','Plant enthusiast 🌿','Learning something new every day'];
+const name=()=>pick(FN)+' '+pick(LN);
+const UT={
+ 'Real name':{},
+ Gamer:{a:['toxic','silent','rogue','shadow','frost','hyper','savage','lucky','glitch','turbo','cyber','phantom','neon','sneaky','feral','salty','crispy','lazy'],n:['sniper','ninja','wolf','dragon','reaper','viper','knight','ghost','titan','hunter','raider','blaze','goblin','bandit','yeti','noob','panda','gremlin'],pc:1,x:[['xX_name_Xx',c=>'xX'+c.A+c.N+'Xx'],['name+TTV',c=>c.A+c.N+'TTV'],['TTV_name',c=>'TTV_'+c.A+c.N],['name_YT',c=>c.A+c.N+'_YT'],['leetspeak',c=>leet(c.A+c.N)],['name+num',c=>c.A+c.N+pick(['99','777','1337','007','GG','Pro','OP'])],['iTag',c=>'i'+c.A+c.N]]},
+ Aesthetic:{a:['moon','velvet','honey','lilac','sage','cloud','petal','dusk','cherry','ocean','lavender','soft','dreamy','fairy','starlit','pastel','rosy','misty'],n:['bloom','haze','light','muse','soul','vibes','dust','glow','child','skies','tea','daze','petals','garden','hour'],x:[['adj.noun',c=>c.a+'.'+c.n],['name.jpg',c=>c.a+c.n+'.jpg'],['x.name.x',c=>'x.'+c.a+c.n+'.x'],['its.name',c=>'its.'+c.a+c.n],['_name_',c=>'_'+c.a+'.'+c.n+'_'],['first.adj',c=>c.f+'.'+c.a],['adj+first',c=>c.a+c.f]]},
+ Cute:{a:['bunny','mochi','boba','peach','kitty','bubble','sprinkle','muffin','panda','cupcake','sunny','pudding','bean','dumpling','fluffy','honey','strawberry'],n:['bear','cakes','pie','paws','puff','love','berry','chan','bun','bug','bee','pop','drop'],x:[['adj+noun+xo',c=>c.a+c.n+'xo'],['lil.name',c=>'lil.'+c.a],['first+adj',c=>c.f+c.a],['name_uwu',c=>c.a+c.n+'_uwu'],['adj.and.noun',c=>c.a+'.and.'+c.n]]},
+ Professional:{a:['dev','design','studio','co','hq','writes','photo','builds','consulting','creative','law','cpa','realty','fitness'],n:[],x:[['first.last.role',c=>c.f+'.'+c.l+'.'+c.a],['firstlast+role',c=>c.f+c.l+c.a],['first_role',c=>c.f+'_'+c.a],['f+last',c=>c.f[0]+c.l],['first.last',c=>c.f+'.'+c.l],['first+last+hq',c=>c.f+c.l+'hq'],['last+role',c=>c.l+c.a]],only:1},
+ Fantasy:{a:['elder','arcane','mystic','iron','storm','ember','raven','silver','thorn','dread','ancient','wild','hollow','frost','shadow','gilded'],n:['mage','blade','wyrm','druid','warden','oak','fang','rune','spell','knight','sorcerer','vale','crown','bard','grove'],pc:1,x:[['the+adj+noun',c=>'The'+c.A+c.N],['noun+of+noun',c=>c.N+'of'+c.A+pick(['Vale','Storms','Ash','Night','Thorns'])],['adj_noun',c=>c.A+'_'+c.N]]},
+ Sports:{a:['hoops','goal','slam','swish','clutch','mvp','dunk','hattrick','pitch','striker','gridiron','buzzer','ace','homerun','pickup'],n:['king','queen','life','szn','daily','fan','nation','legend','baller','mode','junkie','hq'],x:[['first+jersey',c=>c.f+jersey()],['first_last+jersey',c=>c.f+'_'+c.l+jersey()],['adj+noun',c=>c.a+c.n],['first.adj',c=>c.f+'.'+c.a],['adj+jersey',c=>c.a+jersey()]]},
+ Music:{a:['beats','bass','vinyl','synth','lofi','echo','melody','riff','tempo','chord','808','groove','reverb','treble','analog'],n:['sounds','music','tunes','records','audio','sessions','collective','tapes'],x:[['dj+first',c=>'dj'+c.f],['dj.adj',c=>'dj.'+c.a],['first+adj',c=>c.f+c.a],['mc+first',c=>'mc'+c.f],['first+last+music',c=>c.f+c.l+'music'],['adj+noun',c=>c.a+c.n],['prod.first',c=>'prod.'+c.f]]},
+ Tech:{a:['byte','null','root','stack','kernel','async','pixel','cache','node','lambda','bit','hex','vector','sudo','cloud','binary'],n:['hacker','coder','ops','labs','dev','wizard','ninja','smith','monkey','punk','runner'],x:[['first.dev',c=>c.f+'.dev'],['first+last+codes',c=>c.f+c.l+'codes'],['0x+first',c=>'0x'+c.f],['adj_noun',c=>c.a+'_'+c.n],['adj+noun+404',c=>c.a+c.n+'404'],['sudo+first',c=>'sudo'+c.f],['f+last+.js',c=>c.f[0]+c.l+'.js']]},
+ Outdoors:{a:['trail','summit','pine','river','wild','canyon','coastal','alpine','fern','granite','desert','tidal','moss','cedar'],n:['wanderer','roamer','hiker','explorer','soul','days','trails','life','drifter','nomad','camper'],x:[['first+goes+outside',c=>c.f+pick(['goes','gets','was'])+pick(['outside','lost','wild'])],['adj.noun',c=>c.a+'.'+c.n],['first.adj',c=>c.f+'.'+c.a],['adj+and+adj',c=>c.a+'and'+pick(['pine','peaks','tides','trails'])]]},
+ Foodie:{a:['spicy','crispy','saucy','hungry','sweet','salty','cheesy','golden','toasty','tasty','midnight','brunch'],n:['ramen','taco','noodle','biscuit','dumpling','bagel','eats','bites','kitchen','plates','chef','crumbs','spoon','table'],x:[['first+eats',c=>c.f+pick(['eats','cooks','bakes','tastes'])],['adj.noun',c=>c.a+'.'+c.n],['eating+with+first',c=>'eatingwith'+c.f],['the+adj+noun',c=>'the'+c.a+c.n],['first.in.city',c=>c.f+'eats'+pick(['nyc','la','chi','atx','sf','pdx'])]]}
+};
+const NAMEP=[['first.last',c=>c.f+'.'+c.l,5],['firstlast',c=>c.f+c.l,4],['f+last',c=>c.f[0]+c.l,3],['first_last',c=>c.f+'_'+c.l,3],['firstlast+year',c=>c.f+c.l+yr(),4],['first.last+num',c=>c.f+'.'+c.l+ri(1,99),2],['first+l+year',c=>c.f+c.l[0]+yr(),2],['first.l',c=>c.f+'.'+c.l[0],2],['last.first',c=>c.l+'.'+c.f,1],['its+first',c=>'its'+c.f+pick(['','_','.'])+c.l,1],['the.real.first',c=>pick(['the.real.','real.','not'])+c.f,1],['first__',c=>c.f+'__'+c.l[0],1],['iam+first',c=>'iam'+c.f,1],['first.m.last',c=>c.f+'.'+'abcdeghjklmnprstw'[ri(0,16)]+'.'+c.l,1],['first+last+xo',c=>c.f+c.l+pick(['xo','x','_']),1]];
+const NAMEW=NAMEP.flatMap(p=>Array(p[2]).fill(p));
+const yr=()=>R()<.55?String(ri(1975,2009)).slice(-2):R()<.5?String(ri(1980,2008)):pick(['1','7','11','13','21','22','23','99','123','007']);
+const jersey=()=>pick(['0','1','3','7','8','10','11','12','13','17','23','24','30','33','99']);
+const leet=s=>s.replace(/[eaoi]/gi,ch=>R()<.6?{e:'3',a:'4',o:'0',i:'1'}[ch.toLowerCase()]:ch);
+const PLAT={'Any':[3,30,'._'],'Instagram':[3,30,'._',1],'X / Twitter':[4,15,'_'],'TikTok':[2,24,'._',1],'Twitch':[4,25,'_'],'Discord':[2,32,'._',1],'Reddit':[3,20,'_-'],'Xbox gamertag':[3,15,'']};
+const fit=(u,p,nums)=>{const[mn,mx,ok,lo]=PLAT[p];if(!ok.includes('.'))u=u.replace(/\./g,ok.includes('_')?'_':'');if(!nums&&/\d/.test(u))return null;u=u.replace(new RegExp('[^A-Za-z0-9'+ok.replace('-','\\-')+']','g'),'').replace(/([._])\1{2,}/g,'$1$1').replace(/^\.|\.$/g,'');if(lo)u=u.toLowerCase();return u.length>=mn&&u.length<=mx?u:null};
+function uname(theme='Real name',plat='Any',nums=true,full){
+ if(theme==='Mixed')theme=R()<.45?'Real name':pick(Object.keys(UT).slice(1));
+ const[F,L]=(full||name()).split(' '),T=UT[theme],c={f:F.toLowerCase(),l:L.toLowerCase(),F,L};
+ for(let k=0;k<40;k++){
+  let p;
+  if(theme==='Real name')p=pick(NAMEW);
+  else{c.a=pick(T.a);c.n=T.n.length?pick(T.n):'';c.A=cap(c.a);c.N=c.n&&cap(c.n);c.num=yr();
+   const gen=[['adj+noun',x=>(T.pc?x.A+x.N:x.a+x.n)],['adj_noun',x=>x.a+'_'+x.n],['adj+noun+num',x=>(T.pc?x.A+x.N:x.a+x.n)+x.num],['noun+num',x=>x.n+x.num]];
+   p=pick(T.only?T.x:R()<.6?T.x:gen)}
+  const u=fit(p[1](c),plat,nums);
+  if(u)return{u,style:p[0],theme,display:theme==='Real name'||theme==='Professional'||/f|first/.test(p[0])?F+' '+L:p[0].includes('noun')?cap(c.a)+' '+cap(c.n||''):F}
+ }
+ return{u:fit(c.f+c.l,plat,nums)||c.f.slice(0,PLAT[plat][1]),style:'fallback',theme,display:F+' '+L};
+}
+const handle=n=>uname('Real name','Any',true,n).u;
+const date=(daysBack=60)=>{const d=new Date(Date.now()-R()*daysBack*864e5);return d};
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const pretty=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+const ago=()=>{const m=ri(1,60*24*14);return m<60?m+'m':m<1440?Math.floor(m/60)+'h':Math.floor(m/1440)+'d'};
+const hex=n=>Array.from({length:n},()=>'0123456789abcdef'[ri(0,15)]).join('');
+const uuid=()=>`${hex(8)}-${hex(4)}-4${hex(3)}-${'89ab'[ri(0,3)]}${hex(3)}-${hex(12)}`;
+const luhn=s=>{let sum=0;for(let i=0;i<s.length;i++){let d=+s[s.length-1-i];if(i%2===0){d*=2;if(d>9)d-=9}sum+=d}return (10-sum%10)%10};
+const TESTCARDS=[['Visa','4242424242424242'],['Visa (debit)','4000056655665556'],['Mastercard','5555555555554444'],['Mastercard (2-series)','2223003122003222'],['Amex','378282246310005'],['Discover','6011111111111117'],['Diners Club','3056930009020004'],['JCB','3566002020360505']];
+const fmtCard=n=>n.length===15?n.replace(/(\d{4})(\d{6})(\d{5})/,'$1 $2 $3'):n.replace(/(\d{4})(?=\d)/g,'$1 ');
+const cr=n=>{try{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n}catch(e){return Math.floor(R()*n)}};
+const cap=w=>w[0].toUpperCase()+w.slice(1);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=cr(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const LOREM='lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua enim ad minim veniam quis nostrud exercitation ullamco laboris nisi aliquip ex ea commodo consequat duis aute irure in reprehenderit voluptate velit esse cillum fugiat nulla pariatur excepteur sint occaecat cupidatat non proident sunt culpa qui officia deserunt mollit anim id est laborum'.split(' ');
+const sentence=()=>{const w=Array.from({length:ri(6,14)},()=>pick(LOREM));if(w.length>8)w[ri(3,w.length-3)]+=',';return cap(w.join(' '))+'.'};
+const ADJ=['amber','brisk','calm','dusty','eager','fuzzy','golden','hidden','icy','jolly','lunar','misty','noble','quiet','rapid','silver','tidy','vivid','wild','zesty','bold','cosmic','gentle','swift'];
+const NOUN=['otter','river','comet','maple','harbor','pixel','falcon','meadow','lantern','summit','ember','canyon','willow','orbit','pebble','tiger','cloud','forest','ripple','beacon','glacier','meteor','sparrow','cactus'];
+const HTTP=[['200','OK'],['201','Created'],['204','No Content'],['301','Moved'],['400','Bad Request'],['401','Unauthorized'],['403','Forbidden'],['404','Not Found'],['429','Too Many Requests'],['500','Server Error'],['503','Unavailable']];
+const EXT=[['pdf','application/pdf'],['png','image/png'],['jpg','image/jpeg'],['csv','text/csv'],['json','application/json'],['docx','application/vnd.openxmlformats-officedocument.wordprocessingml.document'],['mp4','video/mp4'],['zip','application/zip'],['txt','text/plain'],['svg','image/svg+xml']];
+const bytes=b=>{const u=['B','KB','MB','GB'];let i=0;while(b>=1024&&i<3){b/=1024;i++}return(i?b.toFixed(1):b)+' '+u[i]};
+const dms=(v,h)=>{const a=Math.abs(v),d=Math.floor(a),m=Math.floor((a-d)*60),s=((a-d-m/60)*3600).toFixed(1);return`${d}°${m}′${s}″${v<0?h[1]:h[0]}`};
+const hsl2rgb=(h,s,l)=>{s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>Math.round(255*(l-a*Math.max(-1,Math.min(k(n)-3,9-k(n),1))));return[f(0),f(8),f(4)]};
+const strength=b=>b<40?'Weak':b<60?'Fair':b<80?'Strong':'Very strong';
+const crack=b=>{if(b>200)return'effectively never';const s=Math.pow(2,b)/2/1e10;if(s<1)return'instantly';for(const[n,v]of[['centuries',3.156e9],['years',3.156e7],['days',86400],['hours',3600],['minutes',60],['seconds',1]])if(s>=v)return compact(s/v)+' '+n};
+const easyPin=p=>{const d=[...p].map(Number),df=d.slice(1).map((x,i)=>x-d[i]);return /(\d)\1\1/.test(p)||df.every(x=>x===1)||df.every(x=>x===-1)||/^(\d\d)\1+$/.test(p)||/^(19|20)\d\d$/.test(p)||['1234','0000','1004','2580','6969','5683','8520','0852'].includes(p)};
+const rb=n=>{const a=new Uint8Array(n);try{crypto.getRandomValues(a)}catch(e){a.forEach((_,i)=>a[i]=ri(0,255))}return a};
+const b64u=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/=+$/,'').replace(/\+/g,'-').replace(/\//g,'_');
+const toHex=(h,s,l)=>'#'+hsl2rgb(h,s,l).map(v=>v.toString(16).padStart(2,'0')).join('');
+const ink=hx=>{let h=hx.slice(1);if(h.length===3)h=[...h].map(c=>c+c).join('');const[r,g,b]=[0,2,4].map(i=>parseInt(h.substr(i,2),16));return(r*299+g*587+b*114)/1000>150?'#1a1a1a':'#ffffff'};
+const xml=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const svgUri=s=>'data:image/svg+xml,'+encodeURIComponent(s);
+const UIC={Buttons:['Get started','Continue','Save changes','Send money','Add to cart','Try again','View details','Confirm payment','Request','Follow','Share','Upload photo','Create account','Log out','Learn more','Skip for now'],'Empty states':['No transactions yet','Your inbox is empty. Nice work!','Nothing here yet. Add your first item to get started.','No results for that search. Try different keywords.','You’re all caught up','No saved cards','No followers yet. Share your profile to get started.','Your cart is empty'],Errors:['Something went wrong. Please try again.','That email is already in use.','Password must be at least 8 characters.','Insufficient funds for this transfer.','Network error. Check your connection.','This link has expired.','Card declined. Try another payment method.','Too many attempts. Try again in 5 minutes.','Your session timed out. Please sign in again.','File is too large (max 10 MB).'],Success:['Payment sent','Changes saved','Profile updated','Copied to clipboard','Post published','Transfer scheduled','Password changed','Invite sent','Upload complete','You’re all set!'],Confirmations:['Delete this item? This can’t be undone.','Discard unsaved changes?','Remove this card from your account?','Log out of all devices?','Cancel your subscription?','Send this payment now?'],Tooltips:['Copy link','Only visible to you','Updated every 15 minutes','Pending transactions can take 1–3 days','Tap to edit','Verified account','Includes fees and taxes'],Onboarding:['Welcome! Let’s set up your account.','Turn on notifications so you never miss a payment.','Add a profile photo to help friends find you.','Link a card to start sending money.','Pick a few topics you care about.','You’re ready to go!']};
+const amt=()=>money(+skew(2,400,1.8).toFixed(2));
+const NTF={Banking:[()=>['Deposit received',`${money(ri(500,4000))} was deposited to Checking ••${digits(4)}`],()=>['Low balance',`Your balance is below ${money(100,'USD',0)}`],()=>['Card used',`${amt()} at ${pick(MERCH[pick(CATS)])}`],()=>['Bill due soon',`${pick(MERCH.Bills)} payment of ${money(ri(40,180))} is due in 3 days`],()=>['Statement ready','Your monthly statement is available']],Social:[()=>['New follower',`@${handle()} started following you`],()=>['New likes',`@${handle()} and ${ri(2,300)} others liked your post`],()=>['New comment',`@${handle()}: ${pick(CHAT)}`],()=>['Mention',`@${handle()} mentioned you in a post`],()=>['Memories','See what you posted a year ago today']],P2P:[()=>['Payment received',`${name()} paid you ${amt()} · ${pick(NOTES)}`],()=>['Payment request',`${name()} requested ${amt()} · ${pick(NOTES)}`],()=>['Payment sent',`You paid ${name()} ${amt()}`],()=>['Split settled','Everyone paid their share of “'+pick(['Dinner','Cabin weekend','Concert'])+'”']],Shopping:[()=>['Order shipped',`Order #${ri(10000,99999)} is on its way`],()=>['Out for delivery','Arriving today by 8 PM'],()=>['Price drop',`${pick(ITEMS)[0]} is now ${amt()}`],()=>['Back in stock',`${pick(ITEMS)[0]} is available again`]]};
+const CHAT=['hey!','are we still on for tonight?','yes! 7pm?','perfect 👍','running 10 min late sorry','no worries','did you see the game?','lol yes','sending you the money now','got it, thanks!','what time works tomorrow?','can you send me the address?','omw','haha that’s amazing','call me when you’re free','sounds good','just landed ✈️','this is so good 🔥','where is this??','congrats!! 🎉'];
+const SUBJ=[()=>'Your monthly statement is ready',()=>'Welcome to the team!',()=>'Re: Q'+ri(1,4)+' planning',()=>'Your order has shipped',()=>'Lunch Friday?',()=>'Action needed: confirm your email',()=>'Your weekly digest',()=>'Invoice #'+ri(1000,9999),()=>'Photos from the weekend',()=>'Meeting notes',()=>'Your trip itinerary',()=>'Your password was changed'];
+const PREV=['Hi there, just wanted to follow up on our conversation…','Thanks for signing up. Here’s how to get started…','Attached are the notes from today’s call…','Your package is on the way and should arrive by…','Let me know what works for you this week…','Here’s a quick summary of what happened…','Great seeing everyone on Saturday! I put the photos…'];
+const ITEMS=[['Cotton Tee','Apparel'],['Water Bottle','Outdoors'],['Wireless Earbuds','Electronics'],['Backpack','Bags'],['Desk Lamp','Home'],['Ceramic Mug','Kitchen'],['Running Shoes','Footwear'],['Phone Case','Electronics'],['Yoga Mat','Fitness'],['Notebook','Stationery'],['Sunglasses','Accessories'],['Scented Candle','Home'],['Hoodie','Apparel'],['Smart Watch','Electronics']];
+const CUR=['USD','EUR','GBP','JPY','CAD','AUD','INR','MXN'];
+
+/* each generator: id, cat, name, desc, opts:[[id,label,type,default,extra]], run(o)=>rows */
+const G=[
+{id:'balance',cat:'Banking',name:'Random balance',desc:'A random balance between your min and max, formatted with commas.',opts:[['min','Minimum','number',100],['max','Maximum','number',250000],['dec','Decimals','select','2',['0','2']],['cur','Currency','select','USD',CUR],['sym','Show symbol','checkbox',true],['skew','Favor smaller','checkbox',true],['count','How many','number',10]],
+ run:o=>Array.from({length:o.count},()=>{const v=+skew(+o.min,+o.max,o.skew?2.2:1).toFixed(+o.dec);return{formatted:o.sym?money(v,o.cur,o.cur==='JPY'?0:+o.dec):commas(v,+o.dec),raw:v,currency:o.cur}}),hero:'formatted'},
+{id:'accounts',cat:'Banking',name:'Account summaries',desc:'Checking, savings and credit accounts with masked numbers and balances.',opts:[['count','How many','number',6]],
+ run:o=>Array.from({length:o.count},()=>{const t=pick(['Checking','Savings','High-yield savings','Credit card','Money market']);const cr=t==='Credit card';const b=cr?-skew(0,8000,1.5):skew(50,90000,2);return{account:t,number:'•••• '+digits(4),balance:money(b),available:money(cr?ri(2,20)*1000+b:b*(R()<.8?1:.97)),apy_apr:(cr?ri(1899,2999)/100:ri(1,480)/100).toFixed(2)+'%',opened:pretty(date(3000))}})},
+{id:'tx',cat:'Banking',name:'Transaction history',desc:'Dated debits and credits with merchants, categories and a running balance.',opts:[['start','Starting balance','number',4250],['days','Days back','number',30],['count','How many','number',15],['pay','Include paychecks','checkbox',true]],
+ run:o=>{let rows=Array.from({length:o.count},()=>{const inc=o.pay&&R()<.12;const c=pick(CATS);return{d:date(+o.days),description:inc?'Payroll deposit · ACME Corp':pick(MERCH[c]),category:inc?'Income':c,amt:inc?ri(1800,4200):-(+skew(3,c==='Travel'||c==='Bills'?600:180,1.8).toFixed(2)),status:R()<.1?'Pending':'Posted'}}).sort((a,b)=>a.d-b.d);let bal=+o.start;rows=rows.map(r=>{bal+=r.amt;return{date:pretty(r.d),description:r.description,category:r.category,amount:(r.amt<0?'−':'+')+money(Math.abs(r.amt)),balance:money(bal),status:r.status}});return rows.reverse()}},
+{id:'cards',cat:'Banking',name:'Test card numbers',desc:'Payment-processor sandbox card numbers (published test values) with random expiry, CVC and cardholder.',opts:[['count','How many','number',8]],
+ run:o=>Array.from({length:o.count},(_,i)=>{const[b,n]=TESTCARDS[i%TESTCARDS.length];const y=new Date().getFullYear()+ri(1,5);return{brand:b,number:fmtCard(n),expiry:String(ri(1,12)).padStart(2,'0')+'/'+String(y).slice(2),cvc:digits(n.length===15?4:3),cardholder:name().toUpperCase()}})},
+{id:'luhn',cat:'Banking',name:'Luhn-valid IDs',desc:'Random digit strings with a valid Luhn check digit, for testing form validators. Prefix 9 keeps them outside real card ranges.',opts:[['len','Length','number',16],['count','How many','number',10]],
+ run:o=>Array.from({length:o.count},()=>{const b='9'+digits(Math.max(2,+o.len)-2);const n=b+luhn(b);return{value:n,grouped:n.replace(/(\d{4})(?=\d)/g,'$1 ')}})},
+{id:'credit',cat:'Banking',name:'Credit & loans',desc:'Credit scores with bands, plus loan amounts, rates and monthly payments.',opts:[['count','How many','number',8]],
+ run:o=>Array.from({length:o.count},()=>{const s=ri(520,840);const P=ri(50,600)*1000,r=ri(450,899)/100,n=pick([180,360]);const m=r/1200,pay=P*m/(1-Math.pow(1+m,-n));return{score:s,band:s>=800?'Exceptional':s>=740?'Very good':s>=670?'Good':s>=580?'Fair':'Poor',loan:money(P,'USD',0),rate:r.toFixed(2)+'%',term:n/12+' yrs',monthly:money(pay)}})},
+{id:'p2p',cat:'P2P payments',name:'Payment feed',desc:'Who-paid-who activity with handles, amounts, notes and reactions.',opts:[['max','Max amount','number',300],['count','How many','number',12]],
+ run:o=>Array.from({length:o.count},()=>{const a=name(),b=name();return{from:'@'+handle(a),to:'@'+handle(b),amount:money(+skew(1,+o.max,2).toFixed(R()<.4?0:2)),note:pick(NOTES),when:ago()+' ago',likes:R()<.5?0:ri(1,12),privacy:pick(['Public','Friends','Private'])}})},
+{id:'cashtag',cat:'P2P payments',name:'Handles & cashtags',desc:'User handles in several P2P styles with display names.',opts:[['count','How many','number',12]],
+ run:o=>Array.from({length:o.count},()=>{const n=name(),h=handle(n);return{name:n,handle:'@'+h,cashtag:'$'+h.replace(/[._]/g,'').slice(0,18),phone_tail:'•••-'+digits(4),joined:pretty(date(2000))}})},
+{id:'requests',cat:'P2P payments',name:'Split bills & requests',desc:'Group expenses split among friends with each share calculated.',opts:[['count','How many','number',6]],
+ run:o=>Array.from({length:o.count},()=>{const n=ri(2,6),t=+skew(20,900,1.5).toFixed(2);return{event:pick(['Dinner','Cabin weekend','Concert','Groceries','Road trip gas','Birthday gift','Utilities']),total:money(t),people:n,each:money(t/n),paid_by:pick(FN),status:pick(['Settled','Pending','2 of '+n+' paid'])}})},
+{id:'usernames',cat:'Social media',name:'Usernames',desc:'Realistic usernames in a theme, fitted to each platform’s length and character rules, with fallbacks for when the first choice is taken.',opts:[['theme','Theme','select','Mixed',['Mixed',...Object.keys(UT)]],['plat','Platform rules','select','Any',Object.keys(PLAT)],['nums','Allow numbers','checkbox',true],['count','How many','number',12]],
+ run:o=>{const seen=new Set();return Array.from({length:o.count},()=>{let r;for(let k=0;k<20;k++){r=uname(o.theme,o.plat,o.nums);if(!seen.has(r.u.toLowerCase()))break}seen.add(r.u.toLowerCase());const alt=[r.u+(o.nums?ri(1,99):'_'),'the'+r.u,r.u+'_'+(o.nums?yr():'x'),'real'+r.u,r.u+'x'].map(a=>fit(a,o.plat,o.nums)).filter(Boolean);return{username:r.u,display_name:r.display,theme:r.theme,pattern:r.style,length:r.u.length,if_taken:shuffle(alt).slice(0,2).join(', ')}})}},
+{id:'profiles',cat:'Social media',name:'Profiles',desc:'Users with handles, bios and follower counts in short form (12.4K, 1.2M).',opts:[['count','How many','number',10],['verified','Some verified','checkbox',true]],
+ run:o=>Array.from({length:o.count},()=>{const n=name(),f=Math.round(skew(12,4e6,6));return{name:n,handle:'@'+handle(n),bio:pick(BIO),followers:compact(f),following:compact(ri(40,1800)),posts:ri(3,2400),verified:o.verified&&f>1e5?'✓':''}})},
+{id:'posts',cat:'Social media',name:'Posts',desc:'Captions with hashtags, timestamps and engagement numbers.',opts:[['count','How many','number',10]],
+ run:o=>Array.from({length:o.count},()=>{const l=Math.round(skew(0,250000,5));return{author:'@'+handle(),caption:pick(VERBS)+' '+pick(OBJ)+' '+pick(TAGS)+' '+pick(TAGS),likes:compact(l),comments:compact(Math.round(l*R()*.08)),shares:compact(Math.round(l*R()*.03)),posted:ago()}})},
+{id:'comments',cat:'Social media',name:'Comments & DMs',desc:'Short replies and message previews with read state.',opts:[['count','How many','number',12]],
+ run:o=>Array.from({length:o.count},()=>({from:'@'+handle(),text:pick(['This is amazing 🔥','Where is this??','Need the recipe','Congrats!! 🎉','lol same','Saving this for later','You nailed it','Okay but the lighting 😍','Coming next time?','Is it worth it?']),likes:ri(0,480),when:ago(),unread:R()<.3?'●':''}))},
+{id:'analytics',cat:'Social media',name:'Account analytics',desc:'Daily reach, impressions, engagement rate and follower change.',opts:[['days','Days','number',14],['base','Avg reach','number',20000]],
+ run:o=>Array.from({length:o.days},(_,i)=>{const d=new Date(Date.now()-(o.days-1-i)*864e5),r=Math.round(o.base*(.5+R())),im=Math.round(r*(1.2+R()));return{date:pretty(d),reach:commas(r,0),impressions:commas(im,0),engagement:(R()*8+1).toFixed(2)+'%',followers:(R()<.8?'+':'−')+ri(0,300)}})},
+{id:'people',cat:'People & contact',name:'People',desc:'Names with example.com emails, 555 fictional phone numbers and addresses.',opts:[['count','How many','number',10]],
+ run:o=>Array.from({length:o.count},()=>{const f=pick(FN),l=pick(LN),[c,s]=pick(CITY);return{name:f+' '+l,email:(f+'.'+l).toLowerCase()+ri(1,99)+'@example.com',phone:`(${ri(201,989)}) 555-01${digits(2)}`,address:`${ri(10,9999)} ${pick(ST)} ${pick(SFX)}`,city:c+', '+s,zip:digits(5),dob:pretty(date(365*50+365*18))}})},
+{id:'users',cat:'People & contact',name:'Seed users (JSON)',desc:'App-ready user records with ids, roles, signup dates and wallet balances.',opts:[['count','How many','number',5]],
+ run:o=>Array.from({length:o.count},()=>{const n=name();return{id:uuid(),name:n,username:handle(n),email:handle(n)+'@example.com',role:pick(['user','user','user','admin','moderator']),plan:pick(['free','free','pro','business']),balance:+skew(0,5000,2).toFixed(2),created_at:date(700).toISOString(),active:R()<.85}}),json:true},
+{id:'ids',cat:'IDs & codes',name:'Transaction & reference IDs',desc:'UUIDs, transaction references, confirmation and order numbers.',opts:[['count','How many','number',10]],
+ run:o=>Array.from({length:o.count},()=>({uuid:uuid(),txn_id:'TXN-'+hex(10).toUpperCase(),confirmation:Array.from({length:6},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[ri(0,31)]).join(''),order:'#'+ri(100000,999999)}))},
+{id:'otp',cat:'IDs & codes',name:'Codes & tokens',desc:'Verification codes, promo codes and fake API keys for UI states.',opts:[['count','How many','number',10]],
+ run:o=>Array.from({length:o.count},()=>({otp:digits(6),pin:digits(4),promo:pick(['SAVE','WELCOME','SPRING','FRIEND','BONUS'])+ri(5,50),api_key:'test_'+hex(24),expires_in:ri(1,15)+' min'}))},
+{id:'fx',cat:'Markets & misc',name:'Exchange rates',desc:'Made-up FX pairs with bid, ask and daily change.',opts:[['count','How many','number',8]],
+ run:o=>Array.from({length:o.count},()=>{const a=pick(CUR);let b;do b=pick(CUR);while(b===a);const r=+(R()*(a==='JPY'?.02:b==='JPY'?160:2)+.01).toFixed(4);return{pair:a+'/'+b,bid:r.toFixed(4),ask:(r*1.002).toFixed(4),change:(R()<.5?'−':'+')+(R()*1.5).toFixed(2)+'%'}})},
+{id:'tickers',cat:'Markets & misc',name:'Portfolio holdings',desc:'Invented tickers with shares, prices, value and gain/loss.',opts:[['count','How many','number',8]],
+ run:o=>Array.from({length:o.count},()=>{const t=Array.from({length:ri(3,4)},()=>'ABCDEFGHIJKLMNOPRSTUVWXYZ'[ri(0,24)]).join(''),sh=ri(1,400),p=+skew(4,900,1.6).toFixed(2),c=p*(.6+R()*.8);return{ticker:t,shares:sh,price:money(p),value:money(sh*p),gain:((p-c)/c*100).toFixed(2)+'%'}})},
+{id:'numbers',cat:'Markets & misc',name:'Number formats',desc:'One random number shown in common display formats.',opts:[['min','Minimum','number',1000],['max','Maximum','number',99999999],['count','How many','number',8]],
+ run:o=>Array.from({length:o.count},()=>{const v=R()*(o.max-o.min)+ +o.min;return{plain:v.toFixed(2),commas:commas(v),compact:compact(v),euro_style:v.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2}),indian:v.toLocaleString('en-IN',{maximumFractionDigits:0}),percent:(R()*100).toFixed(1)+'%'}})},
+
+{id:'nums',cat:'Numbers & text',name:'Random numbers',desc:'Integers or decimals in a range, with optional unique values and sorting.',opts:[['min','Minimum','number',1],['max','Maximum','number',100],['dec','Decimals','select','0',['0','1','2','3','4']],['sort','Sort','select','None',['None','Ascending','Descending']],['uniq','Unique only','checkbox',false],['count','How many','number',10]],
+ run:o=>{const lo=+o.min,hi=+o.max,d=+o.dec,f=10**d;let n=o.count;if(o.uniq)n=Math.min(n,Math.floor((hi-lo)*f)+1);const s=new Set(),out=[];let guard=0;while(out.length<n&&guard++<n*50){const v=Math.round((lo+R()*(hi-lo))*f)/f;if(o.uniq&&s.has(v))continue;s.add(v);out.push(v)}if(o.sort!=='None')out.sort((a,b)=>o.sort==='Ascending'?a-b:b-a);return out.map(v=>({value:v.toFixed(d),with_commas:commas(v,d),even_odd:d==0?(v%2?'odd':'even'):''}))}},
+{id:'strings',cat:'Numbers & text',name:'Random strings',desc:'Random character strings from the sets you choose, using the browser’s secure random source.',opts:[['len','Length','number',12],['up','A–Z','checkbox',true],['low','a–z','checkbox',true],['num','0–9','checkbox',true],['sym','Symbols','checkbox',false],['amb','No look-alikes (0O1lI)','checkbox',false],['prefix','Prefix','text',''],['count','How many','number',10]],
+ run:o=>{let cs=(o.up?'ABCDEFGHIJKLMNOPQRSTUVWXYZ':'')+(o.low?'abcdefghijklmnopqrstuvwxyz':'')+(o.num?'0123456789':'')+(o.sym?'!@#$%^&*()-_=+[]{};:,.?':'');if(o.amb)cs=cs.replace(/[0O1lI|]/g,'');if(!cs)cs='abcdefghijklmnopqrstuvwxyz';const L=Math.min(512,Math.max(1,+o.len||1));return Array.from({length:o.count},()=>({value:o.prefix+Array.from({length:L},()=>cs[cr(cs.length)]).join(''),length:L+o.prefix.length,entropy:Math.round(L*Math.log2(cs.length))+' bits'}))}},
+{id:'phrase',cat:'Numbers & text',name:'Passphrases',desc:'Easy-to-type word passphrases built from a random word list.',opts:[['words','Words','number',4],['sep','Separator','select','-',['-','.','_','space']],['cap','Capitalize','checkbox',true],['digit','Add a number','checkbox',true],['count','How many','number',10]],
+ run:o=>{const P=[...ADJ,...NOUN,...LOREM];return Array.from({length:o.count},()=>{let w=Array.from({length:Math.max(2,+o.words)},()=>P[cr(P.length)]);if(o.cap)w=w.map(cap);if(o.digit)w.push(ri(10,99));const v=w.join(o.sep==='space'?' ':o.sep);return{passphrase:v,length:v.length}})}},
+{id:'lorem',cat:'Numbers & text',name:'Lorem ipsum',desc:'Placeholder words, sentences or paragraphs.',opts:[['unit','Unit','select','Sentences',['Words','Sentences','Paragraphs']],['start','Start with “Lorem ipsum”','checkbox',true],['count','How many','number',5]],
+ run:o=>Array.from({length:o.count},(_,i)=>{let t=o.unit==='Words'?pick(LOREM):o.unit==='Sentences'?sentence():Array.from({length:ri(4,7)},sentence).join(' ');if(o.start&&i===0&&o.unit!=='Words')t='Lorem ipsum dolor sit amet, '+t[0].toLowerCase()+t.slice(1);return{text:t,words:t.split(/\s+/).length,characters:t.length}})},
+{id:'cases',cat:'Numbers & text',name:'Names in every case',desc:'Random two- or three-word names in camelCase, snake_case, kebab-case and more, for variables, slugs and IDs.',opts:[['words','Words','number',2],['count','How many','number',10]],
+ run:o=>Array.from({length:o.count},()=>{const w=[pick(ADJ),...Array.from({length:Math.max(1,+o.words-1)},()=>pick(NOUN))];return{camelCase:w[0]+w.slice(1).map(cap).join(''),PascalCase:w.map(cap).join(''),snake_case:w.join('_'),'kebab-case':w.join('-'),CONSTANT:w.join('_').toUpperCase(),'Title Case':w.map(cap).join(' ')}})},
+{id:'picker',cat:'Numbers & text',name:'List picker & shuffler',desc:'Type your own comma-separated list, then pick from it, shuffle it, or pick by weight (item:weight).',opts:[['items','Items','text','apple, banana, cherry, mango, kiwi'],['mode','Mode','select','Pick',['Pick','Pick unique','Shuffle','Weighted']],['count','How many','number',5]],
+ run:o=>{const it=o.items.split(',').map(s=>s.trim()).filter(Boolean);if(!it.length)return[{result:'Add some items'}];if(o.mode==='Shuffle')return shuffle(it).map((v,i)=>({position:i+1,item:v}));if(o.mode==='Pick unique')return shuffle(it).slice(0,o.count).map((v,i)=>({pick:i+1,item:v}));if(o.mode==='Weighted'){const ws=it.map(s=>{const[a,b]=s.split(':');return[a.trim(),Math.max(0,+b||1)]}),T=ws.reduce((a,[,w])=>a+w,0);return Array.from({length:o.count},(_,i)=>{let r=R()*T;const hit=ws.find(([,w])=>(r-=w)<0)||ws[ws.length-1];return{pick:i+1,item:hit[0],chance:(hit[1]/T*100).toFixed(1)+'%'}})}return Array.from({length:o.count},(_,i)=>({pick:i+1,item:pick(it)}))}},
+{id:'chance',cat:'Numbers & text',name:'Dice, coins & cards',desc:'Roll dice in notation like 2d6+3, flip coins, answer yes/no or draw playing cards.',opts:[['mode','Type','select','Dice',['Dice','Coin','Yes / No','Playing card']],['dice','Dice notation','text','2d6'],['count','How many','number',6]],
+ run:o=>Array.from({length:o.count},(_,i)=>{if(o.mode==='Coin')return{flip:i+1,result:R()<.5?'Heads':'Tails'};if(o.mode==='Yes / No')return{ask:i+1,answer:R()<.5?'Yes':'No'};if(o.mode==='Playing card')return{draw:i+1,card:pick(['A','2','3','4','5','6','7','8','9','10','J','Q','K'])+pick(['♠','♥','♦','♣'])};const m=/^(\d*)d(\d+)([+-]\d+)?$/i.exec(o.dice.replace(/\s/g,''))||[0,'1','6'];const n=Math.min(100,+m[1]||1),s=+m[2]||6,b=+(m[3]||0),rolls=Array.from({length:n},()=>ri(1,s));return{roll:i+1,dice:rolls.join(', '),modifier:b?(b>0?'+':'')+b:'',total:rolls.reduce((a,c)=>a+c,0)+b}})},
+{id:'template',cat:'Numbers & text',name:'Template filler',desc:'Write a sentence with tokens and get it back filled in. Tokens: {first} {last} {name} {handle} {email} {city} {word} {money} {int:1-100} {date} {time} {uuid} {hex} {color} {bool} {pick:a|b|c}.',opts:[['tpl','Template','text','{first} sent {money} to @{handle} on {date}'],['count','How many','number',8]],
+ run:o=>Array.from({length:o.count},()=>({result:o.tpl.replace(/\{(\w+)(?::([^}]*))?\}/g,(all,k,a)=>{const T={first:()=>pick(FN),last:()=>pick(LN),name,handle:()=>handle(),email:()=>handle()+'@example.com',city:()=>pick(CITY).join(', '),word:()=>pick(NOUN),money:()=>money(+skew(1,500,2).toFixed(2)),date:()=>pretty(date(90)),time:()=>date(1).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}),uuid,hex:()=>hex(8),color:()=>'#'+hex(6),bool:()=>String(R()<.5),int:()=>{const[x,y]=(a||'1-100').split('-').map(Number);return ri(x||0,y||100)},pick:()=>pick((a||'').split('|'))};return T[k]?T[k]():all})}))},
+
+{id:'dates',cat:'Dev & internet',name:'Dates & times',desc:'Random moments between two years in ISO, US, long, Unix and relative formats.',opts:[['from','From year','number',2020],['to','To year','number',2026],['count','How many','number',10]],
+ run:o=>{const a=new Date(+o.from,0,1).getTime(),b=new Date(+o.to,11,31,23,59).getTime();return Array.from({length:o.count},()=>{const d=new Date(a+R()*(b-a)),diff=Math.round((Date.now()-d)/864e5);return{iso:d.toISOString(),us:d.toLocaleDateString('en-US'),long:d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'}),time:d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}),unix:Math.floor(d/1000),relative:diff===0?'today':diff>0?diff+' days ago':'in '+(-diff)+' days'}})}},
+{id:'net',cat:'Dev & internet',name:'Internet data',desc:'IPv4, IPv6 and MAC addresses, example.com URLs, ports and HTTP requests.',opts:[['count','How many','number',10]],
+ run:o=>Array.from({length:o.count},()=>{const[c,t]=pick(HTTP);return{ipv4:[ri(1,223),ri(0,255),ri(0,255),ri(1,254)].join('.'),ipv6:Array.from({length:8},()=>hex(4)).join(':'),mac:Array.from({length:6},()=>hex(2)).join(':').toUpperCase(),url:`https://${pick(NOUN)}.example.com/${pick(ADJ)}-${pick(NOUN)}?id=${ri(1,9999)}`,port:pick([80,443,3000,5432,6379,8080,ri(1024,65535)]),request:pick(['GET','POST','PUT','PATCH','DELETE'])+' '+c+' '+t}})},
+{id:'files',cat:'Dev & internet',name:'Files',desc:'File names with MIME types, human-readable sizes, paths and modified dates.',opts:[['count','How many','number',10]],
+ run:o=>Array.from({length:o.count},()=>{const[e,m]=pick(EXT),f=`${pick(ADJ)}_${pick(NOUN)}_${ri(1,99)}.${e}`;return{name:f,type:m,size:bytes(Math.round(skew(200,2e9,4))),path:`/home/user/${pick(['Documents','Downloads','Pictures','Projects','Desktop'])}/${f}`,modified:pretty(date(400))}})},
+{id:'geo',cat:'Dev & internet',name:'Coordinates',desc:'Points within a radius of a center (radius 0 for anywhere on Earth), in decimal and degrees-minutes-seconds.',opts:[['lat','Center latitude','number',40.7128],['lng','Center longitude','number',-74.006],['km','Radius (km)','number',25],['count','How many','number',10]],
+ run:o=>Array.from({length:o.count},()=>{let la,lo;if(+o.km>0){const r=+o.km*Math.sqrt(R()),t=R()*2*Math.PI;la=+o.lat+r*Math.cos(t)/111.32;lo=+o.lng+r*Math.sin(t)/(111.32*Math.cos(+o.lat*Math.PI/180))}else{la=Math.asin(2*R()-1)*180/Math.PI;lo=R()*360-180}return{latitude:la.toFixed(6),longitude:lo.toFixed(6),pair:la.toFixed(5)+', '+lo.toFixed(5),dms:dms(la,'NS')+' '+dms(lo,'EW')}})},
+{id:'colors',cat:'Dev & internet',name:'Colors',desc:'Random colors in HEX, RGB and HSL, with the text color that reads best on each.',opts:[['sat','Min saturation %','number',30],['count','How many','number',10]],
+ run:o=>Array.from({length:o.count},()=>{const h=ri(0,359),s=ri(Math.min(100,+o.sat),100),l=ri(25,80),[r,g,b]=hsl2rgb(h,s,l),hx='#'+[r,g,b].map(v=>v.toString(16).padStart(2,'0')).join('');return{hex:hx,rgb:`rgb(${r}, ${g}, ${b})`,hsl:`hsl(${h}, ${s}%, ${l}%)`,text_on_it:(r*299+g*587+b*114)/1000>140?'black':'white'}})},
+{id:'dev',cat:'Dev & internet',name:'Versions & commits',desc:'Semantic versions, git hashes, branch names, commit messages and build numbers.',opts:[['count','How many','number',10]],
+ run:o=>Array.from({length:o.count},()=>({version:`${ri(0,4)}.${ri(0,20)}.${ri(0,30)}${R()<.2?'-'+pick(['beta','rc','alpha'])+'.'+ri(1,5):''}`,commit:hex(7),branch:pick(['feature','fix','chore','refactor'])+'/'+pick(ADJ)+'-'+pick(NOUN),message:pick(['Add','Fix','Update','Remove','Refactor','Improve'])+' '+pick(['login flow','balance formatting','transaction list','API retries','dark mode','unit tests','onboarding copy','cache layer']),build:'#'+ri(100,9999),status:pick(['passed','passed','passed','failed','running'])}))},
+
+{id:'password',cat:'Passwords & security',name:'Password generator',desc:'Strong random passwords from the browser’s secure random source, with a strength rating and how long a fast offline guessing attack would take on average.',opts:[['len','Length','number',16],['up','A–Z','checkbox',true],['low','a–z','checkbox',true],['num','0–9','checkbox',true],['sym','Symbols','checkbox',true],['req','At least one of each','checkbox',true],['amb','No look-alikes (0O1lI)','checkbox',false],['ex','Exclude characters','text',''],['count','How many','number',10]],
+ run:o=>{const sets=[o.up&&'ABCDEFGHIJKLMNOPQRSTUVWXYZ',o.low&&'abcdefghijklmnopqrstuvwxyz',o.num&&'0123456789',o.sym&&'!@#$%^&*()-_=+[]{};:,.?/~'].filter(Boolean).map(s=>[...s].filter(ch=>!(o.amb&&/[0O1lI|]/.test(ch))&&!o.ex.includes(ch)).join('')).filter(Boolean);if(!sets.length)return[{password:'Pick at least one character set'}];const all=sets.join(''),L=Math.min(256,Math.max(4,+o.len||16)),bits=L*Math.log2(all.length);return Array.from({length:o.count},()=>{let p=Array.from({length:L},()=>all[cr(all.length)]);if(o.req){sets.forEach((s,i)=>{if(i<L)p[i]=s[cr(s.length)]});p=shuffle(p)}return{password:p.join(''),length:L,strength:strength(bits),entropy:Math.round(bits)+' bits',crack_time:crack(bits)}})}},
+{id:'pron',cat:'Passwords & security',name:'Memorable passwords',desc:'Pronounceable syllables plus a symbol and number: easier to read out and type than random strings.',opts:[['syl','Syllables','number',4],['count','How many','number',10]],
+ run:o=>{const C='bcdfghjklmnprstvz',V='aeiou',n=Math.max(2,Math.min(12,+o.syl||4)),bits=n*Math.log2(17*5*6.1)+n+6.5;return Array.from({length:o.count},()=>{const w=Array.from({length:n},(_,i)=>{const s=C[cr(17)]+V[cr(5)]+(R()<.3?C[cr(17)]:'');return i===0||R()<.25?cap(s):s}).join('')+'!@#$%&*?'[cr(8)]+(10+cr(90));return{password:w,length:w.length,strength:strength(bits),crack_time:crack(bits)}})}},
+{id:'pin',cat:'Passwords & security',name:'PINs',desc:'Numeric PINs that skip easy guesses like 1234, 0000, 1212 and triple repeats.',opts:[['len','Digits','select','4',['4','6','8']],['safe','Skip easy patterns','checkbox',true],['count','How many','number',10]],
+ run:o=>Array.from({length:o.count},()=>{let p,k=0;do{p=Array.from({length:+o.len},()=>cr(10)).join('')}while(o.safe&&k++<200&&easyPin(p));return{pin:p,digits:p.length,check:easyPin(p)?'Easy to guess':'OK'}})},
+{id:'tokens',cat:'Passwords & security',name:'Tokens & keys',desc:'Random hex, base64 and base64url tokens, plus mock JWTs (random signature, not actually signed) for testing UIs and parsers.',opts:[['bytes','Bytes','number',32],['count','How many','number',6]],
+ run:o=>Array.from({length:o.count},()=>{const a=rb(Math.min(256,Math.max(4,+o.bytes||32))),b=btoa(String.fromCharCode(...a)),t=Math.floor(Date.now()/1000);return{hex:[...a].map(x=>x.toString(16).padStart(2,'0')).join(''),base64:b,base64url:b.replace(/=+$/,'').replace(/\+/g,'-').replace(/\//g,'_'),mock_jwt:b64u({alg:'HS256',typ:'JWT'})+'.'+b64u({sub:uuid(),name:name(),role:pick(['user','admin']),iat:t,exp:t+3600})+'.'+btoa(String.fromCharCode(...rb(32))).replace(/=+$/,'').replace(/\+/g,'-').replace(/\//g,'_')}})},
+{id:'security',cat:'Passwords & security',name:'Login & device activity',desc:'Sign-in history rows for a security settings screen: device, browser, location, IP and result.',opts:[['count','How many','number',10]],
+ run:o=>Array.from({length:o.count},()=>{const d=date(30);return{when:pretty(d)+' '+d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}),device:pick(['iPhone 15','Pixel 8','MacBook Air','Windows PC','iPad','Galaxy S24','Chromebook']),browser:pick(['Safari','Chrome','Firefox','Edge','App']),location:pick(CITY).join(', '),ip:[ri(1,223),ri(0,255),ri(0,255),ri(1,254)].join('.'),result:pick(['Success','Success','Success','Success','Wrong password','2FA required','Blocked'])}})},
+
+{id:'placeholder',cat:'Mock UI',name:'Placeholder images',desc:'SVG placeholder images as data URIs you can paste straight into an img src or CSS. Click a row to copy its data URI.',copyKey:'preview',opts:[['w','Width','number',640],['h','Height','number',360],['bg','Background (hex or random)','text','random'],['label','Label (blank = size)','text',''],['count','How many','number',6]],
+ run:o=>Array.from({length:o.count},()=>{const w=Math.max(10,Math.min(4000,+o.w||640)),h=Math.max(10,Math.min(4000,+o.h||360)),bg=/^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(o.bg.trim())?o.bg.trim():toHex(ri(0,359),ri(25,60),ri(55,80)),t=o.label||w+' × '+h;return{preview:svgUri(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><rect width="100%" height="100%" fill="${bg}"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="system-ui,sans-serif" font-size="${Math.round(Math.max(10,Math.min(w,h)/7))}" fill="${ink(bg)}">${xml(t)}</text></svg>`),size:w+'×'+h,background:bg}})},
+{id:'avatars',cat:'Mock UI',name:'Initials avatars',desc:'Colored initials avatars as SVG data URIs for profile pictures and contact lists. Click a row to copy its data URI.',copyKey:'preview',opts:[['size','Size (px)','number',96],['shape','Shape','select','Circle',['Circle','Rounded','Square']],['count','How many','number',10]],
+ run:o=>Array.from({length:o.count},()=>{const n=name(),s=Math.max(16,Math.min(1024,+o.size||96)),bg=toHex(ri(0,359),ri(45,70),ri(40,60)),ini=n.split(' ').map(x=>x[0]).join(''),r=o.shape==='Circle'?s/2:o.shape==='Rounded'?s/5:0;return{preview:svgUri(`<svg xmlns="http://www.w3.org/2000/svg" width="${s}" height="${s}" viewBox="0 0 ${s} ${s}"><rect width="${s}" height="${s}" rx="${r}" fill="${bg}"/><text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="600" font-size="${Math.round(s*.4)}" fill="${ink(bg)}">${ini}</text></svg>`),name:n,initials:ini,color:bg}})},
+{id:'gradients',cat:'Mock UI',name:'Gradients',desc:'CSS gradient backgrounds, ready to paste. Click a row to copy the CSS.',copyKey:'css',opts:[['type','Type','select','Linear',['Linear','Radial','Mesh-ish']],['count','How many','number',8]],
+ run:o=>Array.from({length:o.count},()=>{const h=ri(0,359),a=toHex(h,ri(60,90),ri(55,70)),b=toHex((h+ri(30,120))%360,ri(60,90),ri(45,65)),c=toHex((h+ri(150,220))%360,ri(50,80),ri(60,75));const css=o.type==='Radial'?`radial-gradient(circle at ${ri(20,80)}% ${ri(20,80)}%, ${a}, ${b})`:o.type==='Mesh-ish'?`linear-gradient(${ri(0,359)}deg, ${a}, ${b} 50%, ${c})`:`linear-gradient(${pick([90,120,135,160,180,45])}deg, ${a}, ${b})`;return{css,from:a,to:o.type==='Mesh-ish'?c:b}})},
+{id:'palettes',cat:'Mock UI',name:'Color palettes',desc:'Five-color palettes built on color-wheel rules.',opts:[['scheme','Scheme','select','Analogous',['Analogous','Complementary','Triadic','Monochrome','Pastel','Random']],['count','How many','number',8]],
+ run:o=>Array.from({length:o.count},()=>{const h=ri(0,359),s=o.scheme;let c;if(s==='Monochrome')c=[20,35,50,65,82].map(l=>toHex(h,ri(40,70),l));else if(s==='Pastel')c=[0,60,130,200,280].map(d=>toHex((h+d)%360,ri(55,80),ri(80,88)));else{const offs=s==='Analogous'?[-40,-20,0,20,40]:s==='Complementary'?[0,10,180,190,0]:s==='Triadic'?[0,120,240,0,120]:Array.from({length:5},()=>ri(0,359));c=offs.map((d,i)=>toHex((h+d+360)%360,ri(45,85),s==='Random'?ri(30,75):[30,45,55,68,85][i]))}return{c1:c[0],c2:c[1],c3:c[2],c4:c[3],c5:c[4]}})},
+{id:'copy',cat:'Mock UI',name:'UI text',desc:'Button labels, empty states, error and success messages, confirmations, tooltips and onboarding lines.',opts:[['type','Kind','select','Any',['Any',...Object.keys(UIC)]],['count','How many','number',10]],
+ run:o=>{const ks=o.type==='Any'?Object.keys(UIC):[o.type];return Array.from({length:o.count},()=>{const k=pick(ks);return{text:pick(UIC[k]),kind:k}})}},
+{id:'notifs',cat:'Mock UI',name:'Notifications',desc:'Push notification titles and bodies for banking, social, P2P and shopping apps.',opts:[['app','App','select','Any',['Any',...Object.keys(NTF)]],['count','How many','number',10]],
+ run:o=>Array.from({length:o.count},()=>{const a=o.app==='Any'?pick(Object.keys(NTF)):o.app,[t,b]=pick(NTF[a])();return{app:a,title:t,body:b,time:ago(),unread:R()<.4?'●':''}})},
+{id:'chat',cat:'Mock UI',name:'Chat thread',desc:'A back-and-forth message thread between two people with timestamps and read status.',opts:[['count','Messages','number',12]],
+ run:o=>{const a=pick(FN),b=pick(FN.filter(x=>x!==a));let t=new Date();t.setHours(ri(8,19),ri(0,59));let who=a;const out=Array.from({length:o.count},(_,i)=>{t=new Date(t.getTime()+ri(10,600)*1000);if(i&&R()<.6)who=who===a?b:a;return{time:t.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}),from:who,message:pick(CHAT),status:'Read'}});if(out.length)out[out.length-1].status=pick(['Delivered','Read','Sent']);return out}},
+{id:'inbox',cat:'Mock UI',name:'Email inbox',desc:'Inbox rows with sender, subject, preview, labels and unread state.',opts:[['count','How many','number',10]],
+ run:o=>Array.from({length:o.count},()=>{const co=R()<.4,n=co?cap(pick(NOUN))+' '+pick(['Bank','Shop','Travel','Team','News']):name();return{from:n,email:co?pick(['noreply','hello','updates','support'])+'@example.com':handle(n)+'@example.com',subject:pick(SUBJ)(),preview:pick(PREV),time:ago(),label:pick(['Inbox','Inbox','Work','Personal','Updates','Promotions']),unread:R()<.35?'●':'',starred:R()<.15?'★':''}})},
+
+{id:'products',cat:'Shopping & business',name:'Products',desc:'Catalog items with SKUs, prices, sale prices, stock and star ratings.',opts:[['count','How many','number',10]],
+ run:o=>Array.from({length:o.count},()=>{const[it,c]=pick(ITEMS),p=+(ri(5,250)-.01).toFixed(2),sale=R()<.3;return{product:pick(['Classic','Everyday','Ultra','Compact','Organic','Vintage','Pro','Lightweight','Essential'])+' '+it,category:c,sku:'SKU-'+hex(6).toUpperCase(),price:money(sale?p*.8:p),was:sale?money(p):'',stock:R()<.1?'Out of stock':ri(1,400),rating:(ri(32,50)/10).toFixed(1)+' ★',ratings:ri(0,3200)}})},
+{id:'orders',cat:'Shopping & business',name:'Orders',desc:'Orders with customers, totals, statuses and fake tracking numbers.',opts:[['count','How many','number',10]],
+ run:o=>Array.from({length:o.count},()=>{const st=pick(['Processing','Shipped','Out for delivery','Delivered','Delivered','Cancelled','Refunded']),n=ri(1,6);return{order:'#'+ri(10000,99999),date:pretty(date(45)),customer:name(),items:n,total:money(+skew(9,600,1.5).toFixed(2)),payment:pick(['Card ••'+digits(4),'Wallet','Gift card','Bank transfer']),status:st,tracking:/Ship|Out|Deliv/.test(st)?'TRK'+digits(12):''}})},
+{id:'companies',cat:'Shopping & business',name:'Companies & jobs',desc:'Fictional companies with industries, job titles, departments and salary ranges.',opts:[['count','How many','number',10]],
+ run:o=>Array.from({length:o.count},()=>{const lo=ri(45,180)*1000;return{company:cap(pick(ADJ))+' '+cap(pick(NOUN))+' '+pick(['Inc.','Labs','Co.','Group','Systems','Studio','Partners','Health','Financial']),industry:pick(['Fintech','Healthcare','Retail','Media','Logistics','Education','SaaS','Travel','Real estate']),title:(pick(['Junior','','Senior','Lead','Staff','Principal'])+' '+pick(['Software Engineer','Product Designer','Data Analyst','Product Manager','Account Executive','Marketing Manager','Support Specialist','Recruiter'])).trim(),department:pick(['Engineering','Design','Product','Sales','Marketing','Operations','People']),location:pick(['Remote',...CITY.map(c=>c.join(', '))]),salary:money(lo,'USD',0)+' – '+money(lo+ri(15,60)*1000,'USD',0),employees:compact(Math.round(skew(5,50000,3)))}})},
+{id:'events',cat:'Shopping & business',name:'Calendar events',desc:'Upcoming meetings and events with times, places and attendee counts.',opts:[['days','Days ahead','number',14],['count','How many','number',10]],
+ run:o=>Array.from({length:o.count},()=>{const d=new Date(Date.now()+R()*(+o.days||14)*864e5);d.setHours(ri(8,18),pick([0,15,30,45]));const m=pick([15,30,45,60,90]),e=new Date(d.getTime()+m*6e4),t=x=>x.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});return{d,event:pick(['Team standup','1:1 with '+pick(FN),'Design review','Quarterly planning','Lunch with '+pick(FN),'Dentist','Yoga class','Product demo','Interview: '+name(),'Book club','Budget check-in']),date:d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}),time:t(d)+' – '+t(e),where:pick(['Video call','Room '+ri(1,12)+pick(['A','B']),pick(MERCH.Dining),'Office','Phone']),attendees:ri(1,14),organizer:name()}}).sort((a,b)=>a.d-b.d).map(({d,...r})=>r)},
+{id:'tasks',cat:'Shopping & business',name:'Tasks & tickets',desc:'Project tasks with status, priority, assignee, due date and progress.',opts:[['count','How many','number',10]],
+ run:o=>Array.from({length:o.count},()=>{const st=pick(['To do','In progress','In review','Done','Blocked']);return{id:pick(['APP','WEB','PAY','OPS'])+'-'+ri(100,999),task:pick(['Fix','Design','Write tests for','Refactor','Ship','Review','Document','Investigate'])+' '+pick(['checkout flow','balance widget','login rate limit','push notifications','onboarding screens','CSV export','dark mode','search results','P2P request flow']),status:st,priority:pick(['Low','Medium','Medium','High','Urgent']),assignee:pick(FN)+' '+pick(LN)[0]+'.',due:pretty(new Date(Date.now()+ri(-5,30)*864e5)),progress:(st==='Done'?100:st==='To do'?0:ri(10,90))+'%'}})}
+];
+
+const CATL=[...new Set(G.map(g=>g.cat))];
+let cat=CATL[0],cur=G[0],rows=[],vals={};
+try{vals=JSON.parse(localStorage.getItem('mockvals')||'{}')}catch(e){}
+const $=i=>document.getElementById(i);
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._);t._=setTimeout(()=>t.classList.remove('on'),1300)};
+const copy=async(s,m)=>{try{await navigator.clipboard.writeText(s);toast(m||'Copied')}catch(e){toast('Copy blocked: select and copy manually')}};
+const toCSV=()=>{const k=Object.keys(rows[0]||{});return[k.join(','),...rows.map(r=>k.map(x=>{const v=String(r[x]);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(','))].join('\n')};
+const toText=()=>rows.map(r=>Object.values(r).join('\t')).join('\n');
+
+function nav(){
+  $('cats').innerHTML=CATL.map(c=>`<button aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+  $('list').innerHTML=G.filter(g=>g.cat===cat).map(g=>`<button aria-pressed="${g===cur}" data-g="${g.id}">${esc(g.name)}<small>${esc(g.desc.split('.')[0])}</small></button>`).join('');
+}
+function opts(){
+  const v=vals[cur.id]||{};
+  return cur.opts.map(([id,l,t,d,x])=>{const val=v[id]??d,fid='o_'+cur.id+'_'+id;
+    if(t==='select')return`<label>${l}<select id="${fid}" data-o="${id}">${x.map(o=>`<option ${o==val?'selected':''}>${o}</option>`).join('')}</select></label>`;
+    if(t==='checkbox')return`<label class="chk"><input type="checkbox" id="${fid}" data-o="${id}" ${val?'checked':''}>${l}</label>`;
+    return`<label${t==='text'?' class="wide"':''}>${l}<input type="${t}" id="${fid}" data-o="${id}" value="${esc(val)}"></label>`}).join('');
+}
+function read(){
+  const o={};document.querySelectorAll('[data-o]').forEach(e=>o[e.dataset.o]=e.type==='checkbox'?e.checked:e.value);
+  if('count' in o)o.count=Math.min(500,Math.max(1,+o.count||1));
+  if('days' in o&&cur.id==='analytics')o.days=Math.min(365,Math.max(1,+o.days||1));
+  if('min' in o&&+o.min>+o.max)[o.min,o.max]=[o.max,o.min];
+  vals[cur.id]=o;try{localStorage.setItem('mockvals',JSON.stringify(vals))}catch(e){}
+  return o;
+}
+const cell=v=>v.startsWith('data:image/')?`<img alt="" src="${esc(v)}">`:/^(linear|radial)-gradient\(/.test(v)?`<span class="gr" style="background:${esc(v)}"></span>${esc(v)}`:(/^#[0-9a-f]{6}$/.test(v)?`<span class="sw" style="background:${v}"></span>`:'')+esc(v);
+function gen(){
+  rows=cur.run(read());
+  const k=Object.keys(rows[0]||{});
+  let out='';
+  if(cur.hero)out+=`<div class="hero" id="hero" title="Click to copy">${esc(rows[0][cur.hero])}</div>`;
+  out+=cur.json?`<pre>${esc(JSON.stringify(rows,null,2))}</pre>`:`<div class="scroll"><table><thead><tr>${k.map(x=>`<th>${esc(x.replace(/_/g,' '))}</th>`).join('')}</tr></thead><tbody>${rows.map((r,i)=>`<tr data-r="${i}">${k.map(x=>{const v=String(r[x]);return`<td class="${/^[−+$€£¥₹#\d(•-]/.test(v)&&x!=='description'&&x!=='address'?'n':''} ${v.startsWith('−')?'neg':''}">${cell(v)}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`;
+  $('out').innerHTML=out;
+}
+function show(){
+  $('gen').innerHTML=`<h2>${esc(cur.name)}</h2><p>${esc(cur.desc)}</p>
+  <form class="opts" id="f">${opts()}<button class="btn" type="submit">Generate</button></form>
+  <div class="bar"><button class="btn ghost" id="cTxt">Copy text</button><button class="btn ghost" id="cCsv">Copy CSV</button><button class="btn ghost" id="cJson">Copy JSON</button><span>Click a row to copy it · fake data</span></div>
+  <div id="out"></div>`;
+  gen();
+}
+$('cats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;cur=G.find(g=>g.cat===cat);nav();show()});
+$('list').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;cur=G.find(g=>g.id===b.dataset.g);nav();show()});
+$('gen').addEventListener('submit',e=>{e.preventDefault();gen()});
+$('gen').addEventListener('change',e=>{if(e.target.dataset.o)gen()});
+$('gen').addEventListener('click',e=>{
+  const id=e.target.id;
+  if(id==='cTxt')copy(toText(),'Copied '+rows.length+' rows');
+  else if(id==='cCsv')copy(toCSV(),'Copied CSV');
+  else if(id==='cJson')copy(JSON.stringify(rows,null,2),'Copied JSON');
+  else if(id==='hero')copy(e.target.textContent);
+  else{const tr=e.target.closest('tr[data-r]');if(tr){const r=rows[tr.dataset.r],k=cur.copyKey;copy(k?r[k]:Object.values(r).join('\t'),k?'Copied '+(k==='preview'?'data URI':k):'Row copied')}}
+});
+const h=window.claude?.hot;
+const start=d=>{if(d?.g){cur=G.find(g=>g.id===d.g)||cur;cat=cur.cat}nav();show()};
+h?.snapshot?.(()=>({g:cur.id}));
+h?.ready?h.ready(start):start(h?.data??{});
+}
+</script>
+</body>
+</html>
